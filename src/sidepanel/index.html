@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SideOps</title>
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+
+<body>
+  <div id="toast-container">
+    Notification</div>
+  <div id="app">
+    <header>
+      <h1>SideOps</h1>
+      <div class="header-actions">
+        <button id="back-to-chat-btn" class="icon-btn" title="Chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+            </path>
+          </svg>
+        </button>
+        <button id="host-settings-btn" class="icon-btn" title="Edit Site Config">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </button>
+        <button id="settings-btn" class="icon-btn" title="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <!-- Chat View -->
+    <main id="view-chat" class="view active">
+
+      <!-- Context Row: Wrapper for Chips + Button -->
+      <div class="context-row">
+        <!-- The list container that JS clears/fills -->
+        <div id="detected-ontext-chips" class="context-chips-list"></div>
+
+        <!-- The button is now outside the cleared div, but inside the relative parent -->
+        <button id="refresh-context-btn" class="floating-refresh-btn" title="Clear Chat & Refresh Context">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Skills Row -->
+      <div class="skills-row">
+
+        <!-- Skills injected here on same line -->
+        <div id="skills-chips" class="display-contents"></div>
+      </div>
+
+
+      <div id="chat-history" class="scrollable">
+        <!-- Messages will be injected here -->
+      </div>
+      <button id="scroll-to-bottom-btn" class="scroll-to-bottom-btn" title="Scroll to bottom">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5e7eb"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div id="chat-input-area">
+        <div class="input-container">
+          <textarea id="chat-input" rows="1" placeholder="Type a message..."></textarea>
+        </div>
+        <div class="chat-actions-group">
+          <button id="mic-btn" class="icon-btn" title="Voice Input">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          <button id="send-btn" class="primary" title="Send Message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+    </main>
+
+    <!-- Config View (Unified) -->
+    <main id="view-host-settings" class="view">
+      <div class="container">
+        <div class="view-header">
+          <h2>Site Configuration</h2>
+        </div>
+        <p class="view-subtitle">Configuration for <span id="host-settings-hostname" class="hostname-highlight"></span>
+        </p>
+
+        <div class="form-group">
+          <label>System Prompt</label>
+          <textarea id="edit-system-prompt" rows="1" class="config-input">You are a helpful support agent.</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Skills / Knowledge Base</label>
+          <div id="skills-list" class="skills-list-container">
+            <!-- Dynamic Skills -->
+          </div>
+          <button id="add-skill-btn" class="action-btn btn-dashed">+ Add Skill</button>
+        </div>
+
+        <div class="form-group">
+          <label>Context Elements</label>
+          <div class="context-options-container">
+            <label class="checkbox-label">
+              <input type="checkbox" id="use-full-page-context" class="checkbox-input"> Include Full Page
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-page-title" class="checkbox-input"> Include Page Title
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="include-page-url" class="checkbox-input"> Include Page URL
+            </label>
+          </div>
+          <div id="context-list" class="context-list-container">
+            <!-- Dynamic Items -->
+          </div>
+          <button id="add-context-btn" class="action-btn btn-dashed">+ Add Context
+            Element</button>
+        </div>
+
+        <template id="context-item-template">
+          <div class="context-item input-group context-item-card" draggable="false">
+            <!-- Row 1: Move Controls | Name | Picker | Remove -->
+            <div class="context-item-row">
+              <div class="move-btn-group">
+                <button class="icon-btn move-up-btn move-btn" title="Move Up">▲</button>
+                <button class="icon-btn move-down-btn move-btn" title="Move Down">▼</button>
+              </div>
+              <input type="text" class="ctx-name flex-1" placeholder="Name">
+              <button class="icon-btn picker-btn" title="Pick Element">🎯</button>
+              <button class="icon-btn remove-btn btn-remove" title="Remove">✕</button>
+            </div>
+
+            <!-- Row 2: Selector -->
+            <div class="context-item-row">
+              <input type="text" class="ctx-selector flex-1" placeholder="Selector">
+            </div>
+          </div>
+        </template>
+
+        <template id="skill-item-template">
+          <div class="skill-item skill-item-card" draggable="false">
+            <div class="skill-item-header">
+              <div class="move-btn-group">
+                <button class="icon-btn move-up-btn move-btn" title="Move Up">▲</button>
+                <button class="icon-btn move-down-btn move-btn" title="Move Down">▼</button>
+              </div>
+              <div class="skill-name-container skill-name-wrapper">
+                <span class="skill-hash-prefix">#</span>
+                <input type="text" class="skill-name skill-name-input" placeholder="Name">
+              </div>
+              <div class="flex-center" title="Active">
+                <input type="checkbox" class="skill-enabled checkbox-auto" checked>
+              </div>
+              <button class="icon-btn remove-btn btn-remove" title="Remove">✕</button>
+            </div>
+            <div class="w-100">
+              <textarea class="skill-content config-input" rows="1" placeholder="Teach me...."></textarea>
+            </div>
+          </div>
+        </template>
+
+        <div class="form-group">
+          <label>Initial Message (AI Greeting)</label>
+          <textarea id="edit-initial-msg" rows="1" class="config-input" placeholder="How can I help you?"></textarea>
+          <p class="helper-text">Leave empty for no greeting.</p>
+        </div>
+
+        <div class="form-group">
+          <div class="flex-row-center">
+            <input type="checkbox" id="edit-spacing-paragraphs" class="checkbox-auto">
+            <label for="edit-spacing-paragraphs" class="label-pointer">Spacing Paragraphs</label>
+          </div>
+          <p class="helper-text">Some systems/websites have no vertical
+            spacing between paragraphs (the visual separation between them is not different than a regular line break).
+            This setting will add an empty spacing paragraph between regular paragraphs.</p>
+        </div>
+
+
+
+        <button id="save-host-settings-btn" class="btn-block">Save Configuration</button>
+
+        <div class="section-divider">
+          <div id="host-config-export-section">
+            <label class="label-block">Export / Import This Config</label>
+            <div class="flex-gap-05">
+              <button id="export-host-config-btn" class="btn-secondary btn-padded btn-flex-small">Export</button>
+              <button id="import-host-config-btn" class="btn-secondary btn-padded btn-flex-small">Import</button>
+              <input type="file" id="import-host-file-input" accept=".json" class="hidden-input">
+            </div>
+          </div>
+
+          <button id="clear-host-config-btn" class="btn-danger btn-block-mt">Clear Config for
+            this Site</button>
+        </div>
+    </main>
+    <main id="view-settings" class="view">
+      <div class="container">
+        <div class="view-header">
+          <h2>Settings</h2>
+        </div>
+
+        <div class="form-group">
+          <label for="ui-scale-input">UI Scale (<span id="ui-scale-value">100%</span>)</label>
+          <input type="range" id="ui-scale-input" min="0.8" max="1.5" step="0.05" value="1.0" class="range-input">
+        </div>
+
+        <div class="section-divider">
+          <h3>API Settings</h3>
+        </div>
+
+        <div class="form-group">
+          <label for="gemini-key">Gemini API Key</label>
+          <input type="password" id="gemini-key" placeholder="AIza...">
+          <p class="helper-text">
+            Get your key at <a href="https://aistudio.google.com/api-keys" target="_blank"
+              class="link-accent">aistudio.google.com</a>
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="openai-key">OpenAI API Key</label>
+          <input type="password" id="openai-key" placeholder="sk-...">
+          <p class="helper-text">
+            Get your key at <a href="https://platform.openai.com/api-keys" target="_blank"
+              class="link-accent">platform.openai.com</a>
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>Platform</label>
+          <select id="platform-select" class="config-input">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Model</label>
+          <select id="model-select" class="config-input">
+            <!-- Populated by JS -->
+          </select>
+          <input type="text" id="custom-model-input" class="config-input hidden mt-05"
+            placeholder="Enter model name (e.g. gpt-4-turbo)">
+          <div class="flex-end-mt">
+            <a href="#" id="toggle-custom-model" class="link-small-accent">Use custom model name</a>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Voice Recognition Provider</label>
+          <select id="voice-provider-select" class="config-input">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI Whisper</option>
+            <option value="webkit">Browser Native (Free)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Voice Recognition Language</label>
+          <select id="voice-lang-select" class="config-input">
+            <option value="af-ZA">Afrikaans</option>
+            <option value="am-ET">አማርኛ</option>
+            <option value="az-AZ">Azərbaycanca</option>
+            <option value="bn-BD">বাংলা (বাংলাদেশ)</option>
+            <option value="bn-IN">বাংলা (ভারত)</option>
+            <option value="id-ID">Bahasa Indonesia</option>
+            <option value="ms-MY">Bahasa Melayu</option>
+            <option value="ca-ES">Català</option>
+            <option value="cs-CZ">Čeština</option>
+            <option value="da-DK">Dansk</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="en-AU">English (Australia)</option>
+            <option value="en-CA">English (Canada)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="en-KE">English (Kenya)</option>
+            <option value="en-TZ">English (Tanzania)</option>
+            <option value="en-GH">English (Ghana)</option>
+            <option value="en-NZ">English (New Zealand)</option>
+            <option value="en-NG">English (Nigeria)</option>
+            <option value="en-ZA">English (South Africa)</option>
+            <option value="en-PH">English (Philippines)</option>
+            <option value="en-GB">English (United Kingdom)</option>
+            <option value="en-US">English (United States)</option>
+            <option value="es-AR">Español (Argentina)</option>
+            <option value="es-BO">Español (Bolivia)</option>
+            <option value="es-CL">Español (Chile)</option>
+            <option value="es-CO">Español (Colombia)</option>
+            <option value="es-CR">Español (Costa Rica)</option>
+            <option value="es-EC">Español (Ecuador)</option>
+            <option value="es-SV">Español (El Salvador)</option>
+            <option value="es-ES">Español (Spain)</option>
+            <option value="es-US">Español (United States)</option>
+            <option value="es-GT">Español (Guatemala)</option>
+            <option value="es-HN">Español (Honduras)</option>
+            <option value="es-MX">Español (Mexico)</option>
+            <option value="es-NI">Español (Nicaragua)</option>
+            <option value="es-PA">Español (Panamá)</option>
+            <option value="es-PY">Español (Paraguay)</option>
+            <option value="es-PE">Español (Perú)</option>
+            <option value="es-PR">Español (Puerto Rico)</option>
+            <option value="es-DO">Español (República Dominicana)</option>
+            <option value="es-UY">Español (Uruguay)</option>
+            <option value="es-VE">Español (Venezuela)</option>
+            <option value="eu-ES">Euskara</option>
+            <option value="fil-PH">Filipino</option>
+            <option value="fr-FR">Français</option>
+            <option value="jv-ID">Basa Jawa</option>
+            <option value="gl-ES">Galego</option>
+            <option value="gu-IN">ગુજરાતી</option>
+            <option value="hr-HR">Hrvatski</option>
+            <option value="zu-ZA">IsiZulu</option>
+            <option value="is-IS">Íslenska</option>
+            <option value="it-IT">Italiano (Italia)</option>
+            <option value="it-CH">Italiano (Svizzera)</option>
+            <option value="kn-IN">ಕನ್ನಡ</option>
+            <option value="km-KH">ភាសាខ្មែរ</option>
+            <option value="lv-LV">Latviešu</option>
+            <option value="lt-LT">Lietuvių</option>
+            <option value="ml-IN">മലയാളം</option>
+            <option value="mr-IN">मराठी</option>
+            <option value="hu-HU">Magyar</option>
+            <option value="lo-LA">ລາວ</option>
+            <option value="nl-NL">Nederlands</option>
+            <option value="ne-NP">नेपाली भाषा</option>
+            <option value="nb-NO">Norsk bokmål</option>
+            <option value="pl-PL">Polski</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="pt-PT">Português (Portugal)</option>
+            <option value="ro-RO">Română</option>
+            <option value="si-LK">සිංහල</option>
+            <option value="sl-SI">Slovenščina</option>
+            <option value="su-ID">Basa Sunda</option>
+            <option value="sk-SK">Slovenčina</option>
+            <option value="fi-FI">Suomi</option>
+            <option value="sv-SE">Svenska</option>
+            <option value="sw-TZ">Kiswahili (Tanzania)</option>
+            <option value="sw-KE">Kiswahili (Kenya)</option>
+            <option value="ka-GE">ქართული</option>
+            <option value="hy-AM">Հայերեն</option>
+            <option value="ta-IN">தமிழ் (இந்தியா)</option>
+            <option value="ta-SG">தமிழ் (சிங்கப்பூர்)</option>
+            <option value="ta-LK">தமிழ் (இலங்கை)</option>
+            <option value="ta-MY">தமிழ் (மலேசியா)</option>
+            <option value="te-IN">తెలుగు</option>
+            <option value="vi-VN">Tiếng Việt</option>
+            <option value="tr-TR">Türkçe</option>
+            <option value="ur-PK">اُردُو (پاکستان)</option>
+            <option value="ur-IN">اُردُو (بھارت)</option>
+            <option value="el-GR">Ελληνικά</option>
+            <option value="bg-BG">български</option>
+            <option value="ru-RU">Русский</option>
+            <option value="sr-RS">Српски</option>
+            <option value="uk-UA">Українська</option>
+            <option value="ko-KR">한국어</option>
+            <option value="cmn-Hans-CN">普通话 (中国大陆)</option>
+            <option value="cmn-Hans-HK">普通话 (香港)</option>
+            <option value="cmn-Hant-TW">中文 (台灣)</option>
+            <option value="yue-Hant-HK">粵語 (香港)</option>
+            <option value="ja-JP">日本語</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="th-TH">ภาษาไทย</option>
+          </select>
+        </div>
+
+        <div class="section-divider">
+          <h3>Default Values</h3>
+          <p class="section-desc">Used for sites with no specific
+            configuration.</p>
+
+          <div class="form-group">
+            <label>System Prompt</label>
+            <textarea id="default-system-prompt" rows="1" class="config-input"
+              placeholder="You are a helpful support agent."></textarea>
+          </div>
+
+          <div class="form-group form-group-mt">
+            <label>Initial Message (AI Greeting)</label>
+            <textarea id="default-initial-msg" rows="1" class="config-input"
+              placeholder="How can I help you?">How can I help you?</textarea>
+            <p class="helper-text">Leave empty for no greeting.</p>
+          </div>
+
+
+        </div>
+
+        <div class="section-divider-small">
+          <h3>Extension Debug</h3>
+          <div class="debug-options">
+            <div class="checkbox-group">
+              <input type="checkbox" id="debug-ui-enabled" class="checkbox-auto">
+              <label for="debug-ui-enabled" class="label-small">User Interface</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="debug-ai-enabled" class="checkbox-auto">
+              <label for="debug-ai-enabled" class="label-small">AI Requests</label>
+            </div>
+          </div>
+          <p class="helper-text mt-05">Logs are printed to this sidebar console.
+            Right click here and select Inspect to open DevTools. Console is one of its tabs.</p>
+        </div>
+
+        <button id="save-settings-btn" class="btn-block mt-1">Save Settings</button>
+
+        <div class="section-divider">
+          <h3>Sites Configuration Management</h3>
+          <div id="saved-configs-list">
+            <!-- Configs injected here -->
+          </div>
+
+          <div class="mt-1">
+            <div class="flex-gap-05">
+              <button id="export-configs-btn" class="btn-secondary btn-padded btn-flex-small">Export All
+                Configs</button>
+              <button id="import-configs-btn" class="btn-secondary btn-padded btn-flex-small">Import Site
+                Config</button>
+            </div>
+            <input type="file" id="import-file-input" accept=".json" class="hidden-input">
+          </div>
+        </div>
+
+        <button id="clear-all-configs-btn" class="btn-danger btn-block-mt">Delete All Site
+          Configs</button>
+      </div>
+
+    </main>
+
+
+  </div>
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "sideops",
+  "version": "1.0.0",
+  "description": "Free, open-source Chrome extension — context-aware AI sidekick for support teams",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && cp manifest.json dist/manifest.json && mkdir -p dist/src/styles && cp src/styles/content.css dist/src/styles/content.css",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "support",
+    "side-panel"
+  ],
+  "author": "",
+  "dependencies": {
+    "dompurify": "^3.3.1",
+    "marked": "^17.0.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5"
+  }
+}

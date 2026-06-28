@@ -1,0 +1,16 @@
+/* Content script specific styles */
+
+
+.sideops-picker-overlay {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2147483647;
+    border: 0.125rem solid #ef4444;
+    background-color: rgba(239, 68, 68, 0.1);
+    transition: all 0.05s ease-out;
+    box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.2);
+}
+
+.sideops-picker-active {
+    cursor: crosshair !important;
+}
