@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && cp manifest.json dist/manifest.json && mkdir -p dist/src/styles && cp src/styles/content.css dist/src/styles/content.css",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pack": "npm run build && google-chrome --pack-extension=./dist --pack-extension-key=./dist.pem",
+    "zip": "npm run build && rm -f sideops.zip && cd dist && zip -r ../sideops.zip . -x '*.DS_Store' && cd .."
   },
   "keywords": [
     "chrome-extension",

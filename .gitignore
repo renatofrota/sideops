@@ -4,7 +4,3 @@ dist.crx
 dist.pem
 *.zip
 .DS_Store
-
-# SideOps website secrets & runtime data
-sideops.io/.env
-sideops.io/sideops.sqlite
