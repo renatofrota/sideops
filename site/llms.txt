@@ -1,0 +1,30 @@
+# SideOps - Free AI Support Assistant & Context Tool
+
+## About
+SideOps is a free, open-source Chrome browser extension (MIT license) that provides AI-powered context extraction and assistance tools for support and DevOps professionals. The extension operates on a "Bring Your Own Key" (BYOK) model, meaning users provide their own API keys for AI services (OpenAI or Google Gemini).
+
+## Website Information
+- Website: https://renatofrota.github.io/sideops/
+- GitHub Issues: https://github.com/renatofrota/sideops/issues
+- Chrome Web Store: https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin
+- Extension ID: opbgejmeeofnmeajhedjoncjckoabfin
+
+## Key Features
+- Visual Element Picker: Click-to-select specific DOM elements for precise context extraction
+- Smart Context Skills: Reusable prompt instructions like "Troubleshoot", "Polite Reply", or "Audit Code"
+- Works with Single Page Applications (SPAs): Supports dynamic SPAs like Zendesk, Jira, AWS Console, Salesforce, and more
+- BYOK Mode: Uses your own OpenAI or Google Gemini API keys
+- Privacy-First: All chat history and API keys stored locally in browser
+- Export/Import: Share site configurations as JSON
+
+## Pricing
+SideOps is completely free and open source. The extension requires an API key from OpenAI or Google Gemini; AI usage is billed directly by those providers.
+
+## Important Pages
+- Home: https://renatofrota.github.io/sideops/
+- Support: https://renatofrota.github.io/sideops/contact.html
+- Privacy Policy: https://renatofrota.github.io/sideops/privacy.html
+- Terms of Service: https://renatofrota.github.io/sideops/terms.html
+
+## Chrome Extension
+SideOps is available as a free Chrome extension that integrates seamlessly into your workflow to help diagnose issues and draft replies faster without leaving the page.
