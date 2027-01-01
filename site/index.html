@@ -8,7 +8,15 @@
 <meta property="og:url" content="https://renatofrota.github.io/sideops/" />
 <meta property="og:site_name" content="SideOps" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://renatofrota.github.io/sideops/sideops.png" />
+<meta property="og:image" content="https://renatofrota.github.io/sideops/media/sideops-presentation-poster.jpg" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:video" content="https://renatofrota.github.io/sideops/media/sideops-presentation.mp4" />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1920" />
+<meta property="og:video:height" content="1080" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://renatofrota.github.io/sideops/media/sideops-presentation-poster.jpg" />
 
 <meta name="description" content="Free, open-source Chrome extension. Diagnose issues and draft replies faster with precise page context. Bring your own OpenAI or Gemini API key." />
 
@@ -48,7 +56,7 @@
 
         <nav class="w-full z-50 border-b border-slate-800 bg-darkBg/90 backdrop-blur-md sticky top-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16 items-center">
+        <div class="flex justify-between h-16 items-center gap-3">
             <div class="flex-shrink-0 flex items-center gap-3">
                 <a href="/sideops/" class="hover:opacity-80 transition">
                     <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
@@ -67,16 +75,36 @@
                 </a>
                 <a href="/sideops/" class="font-bold text-xl tracking-tight text-white hover:opacity-80 transition">SideOps</a>
             </div>
-            <div class="md:flex items-center space-x-8">
+            <div class="hidden md:flex items-center space-x-8">
                 <a href="/sideops/#features" class="text-sm font-medium text-slate-300 hover:text-white transition">Features</a>
                 <a href="/sideops/#how-it-works" class="text-sm font-medium text-slate-300 hover:text-white transition">How it Works</a>
                 <a href="/sideops/#faq" class="text-sm font-medium text-slate-300 hover:text-white transition">FAQ</a>
                 <a href="/sideops/#download" class="text-sm font-medium text-slate-300 hover:text-white transition">Download</a>
             </div>
-            <div>
-                <a href="https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin" class="bg-primary hover:bg-primaryHover text-white px-5 py-2 rounded-lg font-semibold text-sm transition shadow-lg shadow-blue-900/20 flex items-center gap-2">
-                    <i class="fab fa-chrome"></i> Add to Chrome
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin" class="bg-primary hover:bg-primaryHover text-white px-3 sm:px-5 py-2 rounded-lg font-semibold text-sm transition shadow-lg shadow-blue-900/20 flex items-center gap-2">
+                    <i class="fab fa-chrome"></i>
+                    <span>Add to Chrome</span>
                 </a>
+                <button
+                    type="button"
+                    id="mobile-menu-button"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false"
+                    aria-label="Open menu"
+                >
+                    <i class="fas fa-bars text-lg" data-menu-icon="open"></i>
+                    <i class="fas fa-times text-lg hidden" data-menu-icon="close"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 py-3">
+            <div class="flex flex-col gap-1">
+                <a href="/sideops/#features" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Features</a>
+                <a href="/sideops/#how-it-works" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">How it Works</a>
+                <a href="/sideops/#faq" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">FAQ</a>
+                <a href="/sideops/#download" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Download</a>
             </div>
         </div>
     </div>
@@ -121,13 +149,16 @@
                 <div class="relative group">
                     <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700" style="aspect-ratio: 16/9.66;">
-                        <iframe 
-                            src="https://www.youtube.com/embed/s11JzrVPUas" 
-                            title="SideOps Demo Video" 
-                            class="w-full h-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen>
-                        </iframe>
+                        <video
+                            class="absolute inset-0 h-full w-full object-cover"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            poster="/sideops/media/sideops-presentation-poster.jpg"
+                            aria-label="SideOps presentation video"
+                        >
+                            <source src="/sideops/media/sideops-presentation.mp4" type="video/mp4" />
+                        </video>
                     </div>
                 </div>
             </div>
@@ -169,6 +200,21 @@
         </section>
 
         <section id="how-it-works" class="relative z-10 py-24 px-4 max-w-7xl mx-auto">
+            <div class="relative group max-w-4xl mx-auto mb-24">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700" style="aspect-ratio: 16/9.66;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/s11JzrVPUas"
+                        title="SideOps how-it-works tutorial"
+                        class="w-full h-full"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
+                </div>
+            </div>
+
             <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
                 <div class="order-2 md:order-1 relative">
                     <div class="absolute -inset-2 bg-green-500/20 rounded-xl blur-xl"></div>
@@ -409,6 +455,42 @@
                 }
             });
         </script>
-    </body>
+    
+<script>
+(function () {
+    var button = document.getElementById("mobile-menu-button");
+    var menu = document.getElementById("mobile-menu");
+    if (!button || !menu) return;
+
+    var iconOpen = button.querySelector('[data-menu-icon="open"]');
+    var iconClose = button.querySelector('[data-menu-icon="close"]');
+
+    function setOpen(open) {
+        menu.classList.toggle("hidden", !open);
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        if (iconOpen) iconOpen.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+    }
+
+    button.addEventListener("click", function () {
+        setOpen(menu.classList.contains("hidden"));
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            setOpen(false);
+        });
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            setOpen(false);
+        }
+    });
+})();
+</script>
+
+</body>
 </html>
 
