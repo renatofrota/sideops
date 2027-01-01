@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SideOps - Free AI Support Assistant &amp; Context Tool</title>
+<link rel="canonical" href="https://renatofrota.github.io/sideops/" />
+<meta property="og:url" content="https://renatofrota.github.io/sideops/" />
+<meta property="og:site_name" content="SideOps" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://renatofrota.github.io/sideops/sideops.png" />
+
+<meta name="description" content="Free, open-source Chrome extension. Diagnose issues and draft replies faster with precise page context. Bring your own OpenAI or Gemini API key." />
+
+<link rel="icon" type="image/png" href="/sideops/sideops.png" />
+<link rel="apple-touch-icon" href="/sideops/sideops.png" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: "#3b82f6",
+                    primaryHover: "#2563eb",
+                    darkBg: "#020617",
+                    cardBg: "#0f172a",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                },
+            },
+        },
+    };
+</script>
+
+    </head>
+    <body id="start" class="font-sans antialiased bg-darkBg text-slate-200 min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+        <div class="fixed inset-0 z-0 pointer-events-none">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        </div>
+
+        <nav class="w-full z-50 border-b border-slate-800 bg-darkBg/90 backdrop-blur-md sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex-shrink-0 flex items-center gap-3">
+                <a href="/sideops/" class="hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+                        <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="512" height="512" rx="100" fill="#0F172A" />
+                            <rect x="0" y="0" width="160" height="512" rx="100" fill="#1E293B" />
+                            <rect x="80" y="0" width="80" height="512" fill="#1E293B" />
+                            <rect x="160" y="0" width="4" height="512" fill="#334155" />
+                            <path d="M240 180 L320 256 L240 332" stroke="#22D3EE" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="340" y="300" width="80" height="32" rx="4" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></rect>
+                            <path d="M100 150 L160 150" stroke="#64748B" stroke-width="20" stroke-linecap="round" />
+                            <path d="M80 256 L160 256" stroke="#94A3B8" stroke-width="20" stroke-linecap="round" />
+                            <path d="M100 362 L160 362" stroke="#64748B" stroke-width="20" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </a>
+                <a href="/sideops/" class="font-bold text-xl tracking-tight text-white hover:opacity-80 transition">SideOps</a>
+            </div>
+            <div class="md:flex items-center space-x-8">
+                <a href="/sideops/#features" class="text-sm font-medium text-slate-300 hover:text-white transition">Features</a>
+                <a href="/sideops/#how-it-works" class="text-sm font-medium text-slate-300 hover:text-white transition">How it Works</a>
+                <a href="/sideops/#faq" class="text-sm font-medium text-slate-300 hover:text-white transition">FAQ</a>
+                <a href="/sideops/#download" class="text-sm font-medium text-slate-300 hover:text-white transition">Download</a>
+            </div>
+            <div>
+                <a href="https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin" class="bg-primary hover:bg-primaryHover text-white px-5 py-2 rounded-lg font-semibold text-sm transition shadow-lg shadow-blue-900/20 flex items-center gap-2">
+                    <i class="fab fa-chrome"></i> Add to Chrome
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+        <main class="relative z-10 flex-grow py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-16 lg:mb-0 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-bold tracking-wider text-green-300 uppercase bg-green-900/40 border border-green-800 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        Free & Open Source
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1] text-white">
+                        Diagnose issues & <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-300 to-purple-400">draft replies faster.</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed text-balance">
+                        The only AI sidebar that
+                        <strong class="text-white">automatically extracts</strong>
+                        specific page elements for precise context. Stop switching tabs and copy-pasting data.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin" class="bg-white text-slate-900 hover:bg-blue-50 px-8 py-4 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 shadow-xl shadow-white/5">
+                            <i class="fab fa-chrome text-primary text-xl"></i>
+                            Install Extension
+                        </a>
+                        <a href="https://github.com/renatofrota/sideops" target="_blank" rel="noopener noreferrer" class="border border-slate-700 hover:border-slate-500 hover:bg-slate-800/50 text-white px-8 py-4 rounded-xl font-medium transition flex items-center justify-center gap-2">
+                            <i class="fab fa-github text-xl"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                    <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-500 font-medium">
+                        <span class="flex items-center gap-1"><i class="fas fa-check text-green-500"></i> 100% Free</span>
+                        <span class="flex items-center gap-1"><i class="fas fa-check text-green-500"></i> BYOK (OpenAI/Gemini)</span>
+                        <span class="flex items-center gap-1"><i class="fas fa-check text-green-500"></i> Privacy-First</span>
+                        <span class="flex items-center gap-1"><i class="fas fa-check text-green-500"></i> MIT License</span>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700" style="aspect-ratio: 16/9.66;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/s11JzrVPUas" 
+                            title="SideOps Demo Video" 
+                            class="w-full h-full"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="features" class="relative z-10 border-y border-slate-800 bg-slate-900/50 py-24">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-4">Stop feeding noise to your AI.</h2>
+                    <p class="text-slate-400 text-lg text-balance">Standard sidebars always read the whole page. SideOps gives you surgical precision and seamlessly integrates OpenAI (ChatGPT) or Google (Gemini) into your workflow to draft replies and debug errors directly alongside your work tools.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center mb-4 text-red-400 group-hover:text-red-300 group-hover:bg-red-500/20 transition">
+                            <i class="fas fa-ban text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">No Hallucinations</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Eliminate context noise. Select only the relevant elements—once per site—and the AI knows exactly where to look the next time.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4 text-blue-400 group-hover:text-blue-300 group-hover:bg-blue-500/20 transition">
+                            <i class="fas fa-crosshairs text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Visual Element Picker</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Click-to-select specific DOM elements. Easy to use and supports SPAs like Zendesk, Jira, AWS Console, Salesforce, and more.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4 text-green-400 group-hover:text-green-300 group-hover:bg-green-500/20 transition">
+                            <i class="fas fa-robot text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Smart Context Skills</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Switch behavior instantly. "Troubleshoot" for logs, "Polite Reply" for tickets. Export and import site configs to reuse or share with others.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="relative z-10 py-24 px-4 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+                <div class="order-2 md:order-1 relative">
+                    <div class="absolute -inset-2 bg-green-500/20 rounded-xl blur-xl"></div>
+                    <div class="relative rounded-xl overflow-hidden border border-slate-700 shadow-2xl aspect-[4/3] bg-slate-900 cursor-pointer" onclick="openImageModal('picker.png')">
+                        <img src="/sideops/picker.png" alt="Picker Tool Screenshot" class="w-full h-full object-cover hover:opacity-90 transition-opacity" />
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="text-blue-400 font-bold mb-2 tracking-wide text-sm uppercase">Precision Control</div>
+                    <h3 class="text-3xl font-bold mb-4 text-white text-balance">Select what matters. Ignore the rest.</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed text-lg text-balance">Don't waste tokens. Use our visual picker to map specific fields (like Ticket ID, Subject, Description, Customer Name, Department, Messages List, Services). SideOps remembers your selection for the next time you visit the site.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-5 h-5 rounded-full bg-green-900/50 flex items-center justify-center flex-shrink-0 text-green-400 text-xs">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-slate-300 text-balance">Auto-generates robust CSS selectors (allows manual input for fine-tuning)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 w-5 h-5 rounded-full bg-green-900/50 flex items-center justify-center flex-shrink-0 text-green-400 text-xs">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <span class="text-slate-300 text-balance">Works on dynamic Single Page Apps (React/Vue)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="text-purple-400 font-bold mb-2 tracking-wide text-sm uppercase">Workflow Automation</div>
+                    <h3 class="text-3xl font-bold mb-4 text-white text-balance">Your personal Ops playbook.</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed text-lg text-balance">Define "Skills" — reusable prompt instructions like "Audit Code", "Summarize Ticket", or "Reply as Senior Engineer". Add "KB" items with detailed procedures, guidelines, and policies to follow. Toggle them on/off with one click, to save tokens, save time, and precisely guide how replies are crafted.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-blue-300 font-mono">#Troubleshoot</span>
+                        <span class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-green-300 font-mono">#ReplyCustomer</span>
+                        <span class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-purple-300 font-mono">#AnalyzeLog</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-2 bg-purple-500/20 rounded-xl blur-xl"></div>
+                    <div class="relative rounded-xl overflow-hidden border border-slate-700 shadow-2xl aspect-[4/3] bg-slate-900 cursor-pointer" onclick="openImageModal('skills.png')">
+                        <img src="/sideops/skills.png" alt="Skills Menu Screenshot" class="w-full h-full object-cover hover:opacity-90 transition-opacity" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="relative z-10 border-y border-slate-800 bg-slate-900/50 py-24">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                    <p class="text-slate-400 text-lg text-balance">Everything you need to know about SideOps</p>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4 text-purple-400 group-hover:text-purple-300 group-hover:bg-purple-500/20 transition">
+                            <i class="fas fa-crosshairs text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">How does the element picker work?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">The visual element picker lets you click on any part of a webpage to select it for context extraction. SideOps automatically generates robust CSS selectors for your chosen elements and remembers them for future visits to that site. You can also manually fine-tune selectors if needed.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4 text-green-400 group-hover:text-green-300 group-hover:bg-green-500/20 transition">
+                            <i class="fas fa-code text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Does it work with Single Page Applications (SPAs)?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Yes! SideOps works seamlessly with dynamic SPAs like Zendesk, Jira, AWS Console, Salesforce, and more. The element picker and context extraction work even when content is loaded dynamically via JavaScript.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-yellow-500/10 rounded-lg flex items-center justify-center mb-4 text-yellow-400 group-hover:text-yellow-300 group-hover:bg-yellow-500/20 transition">
+                            <i class="fas fa-brain text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">What are Skills and how do I use them?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Skills are reusable prompt instructions that define how the AI should behave. Examples include "Troubleshoot" for debugging, "Polite Reply" for customer tickets, or "Audit Code" for code review. You can toggle them on/off to guide AI responses and save tokens. You can also add Knowledge Base (KB) items with detailed procedures and policies.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-4 text-indigo-400 group-hover:text-indigo-300 group-hover:bg-indigo-500/20 transition">
+                            <i class="fas fa-share-alt text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Can I share my site configurations with my team?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Yes! Export your site configurations (element mappings and Skills) as JSON and import them on other devices or share them with team members — all included for free.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center mb-4 text-cyan-400 group-hover:text-cyan-300 group-hover:bg-cyan-500/20 transition">
+                            <i class="fas fa-gift text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Is SideOps really free?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">Yes. SideOps is completely free and open source under the MIT license. Every feature — unlimited chats, the element picker, voice input, config export/import, and Skills — is available at no cost. The extension requires an API key from OpenAI or Google Gemini; usage is billed directly by those providers, not by SideOps.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4 text-blue-400 group-hover:text-blue-300 group-hover:bg-blue-500/20 transition">
+                            <i class="fas fa-key text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">What is BYOK (Bring Your Own Key) mode?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance">BYOK means you provide your own API keys from OpenAI or Google (Gemini). We never store your keys or chat history on our servers. Everything is stored locally in your browser, ensuring complete privacy and control over your data.</p>
+                    </div>
+
+                    <div class="bg-cardBg p-6 rounded-xl border border-slate-800 hover:border-slate-600 transition group">
+                        <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-4 text-emerald-400 group-hover:text-emerald-300 group-hover:bg-emerald-500/20 transition">
+                            <i class="fas fa-dollar-sign text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">How much do API keys cost?</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed text-balance mb-3">API keys are separate from ChatGPT Plus or Gemini subscriptions. You can get your keys at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">OpenAI</a> and <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline">Google AI Studio</a>. For moderate usage with advanced models, typical costs are about <strong class="text-white">$1/month</strong> when you use context selectors to send only relevant page elements, or around <strong class="text-white">$10/month</strong> if you send full pages as context for the same workload.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="relative z-10 py-24 px-4 max-w-7xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4 text-white text-balance">Free forever. All features included.</h2>
+                <p class="text-slate-400 mb-12 text-balance">Your AI support engineer, inside your browser — no subscription, no license key.</p>
+
+                <div class="relative p-[1px] rounded-2xl bg-gradient-to-b from-green-500 to-blue-600 shadow-2xl shadow-blue-900/20">
+                    <div class="bg-slate-900 p-10 rounded-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-xs font-bold tracking-wider text-green-300 uppercase bg-green-900/40 border border-green-800 rounded-full">
+                            <i class="fas fa-unlock"></i> Open Source
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">SideOps</h3>
+                        <div class="text-5xl font-bold my-4 text-white">$0</div>
+                        <p class="text-slate-400 text-sm mb-8">MIT licensed · Chrome extension · Bring your own API key</p>
+                        <ul class="text-left space-y-4 w-full max-w-md mx-auto mb-10 text-sm text-slate-200">
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                Unlimited chats                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                Context element picker                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                Voice-to-text transcription                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                OpenAI &amp; Google Gemini support                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                Export and import site configurations                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                Per-site Skills / Knowledge Base                            </li>
+                                                        <li class="flex items-center gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs flex-shrink-0">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                No subscription or license required                            </li>
+                                                    </ul>
+                        <a href="https://chromewebstore.google.com/detail/sideops/opbgejmeeofnmeajhedjoncjckoabfin" class="inline-flex w-full sm:w-auto min-w-[240px] py-4 px-8 bg-white text-slate-900 hover:bg-blue-50 rounded-xl font-bold text-lg transition items-center justify-center gap-2 shadow-xl shadow-white/5">
+                            <i class="fab fa-chrome text-primary text-xl"></i>
+                            Add to Chrome — Free
+                        </a>
+                        <p class="mt-6 text-xs text-slate-500">Requires an OpenAI or Google Gemini API key. AI usage is billed directly by those providers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-slate-900 py-12 bg-black">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-6 h-6 bg-slate-800 rounded flex items-center justify-center text-white text-xs">
+                <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="100" fill="#0F172A" />
+                    <rect x="0" y="0" width="160" height="512" rx="100" fill="#1E293B" />
+                    <rect x="80" y="0" width="80" height="512" fill="#1E293B" />
+                    <rect x="160" y="0" width="4" height="512" fill="#334155" />
+                    <path d="M240 180 L320 256 L240 332" stroke="#22D3EE" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="340" y="300" width="80" height="32" rx="4" fill="#22D3EE" class="cursor">
+                        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" />
+                    </rect>
+                    <path d="M100 150 L160 150" stroke="#64748B" stroke-width="20" stroke-linecap="round" />
+                    <path d="M80 256 L160 256" stroke="#94A3B8" stroke-width="20" stroke-linecap="round" />
+                    <path d="M100 362 L160 362" stroke="#64748B" stroke-width="20" stroke-linecap="round" />
+                </svg>
+            </div>
+            <span class="font-bold text-lg text-slate-200">SideOps</span>
+            <span class="text-slate-600 text-sm ml-2">© 2027</span>
+        </div>
+
+        <div class="flex gap-8 text-sm text-slate-500">
+            <a href="/sideops/privacy.html" class="hover:text-white transition">Privacy Policy</a>
+            <a href="/sideops/terms.html" class="hover:text-white transition">Terms of Service</a>
+            <a href="/sideops/contact.html" class="hover:text-white transition">Support</a>
+        </div>
+    </div>
+</footer>
+
+
+        <!-- Image Modal -->
+        <div id="imageModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-sm" onclick="closeImageModal()">
+            <div class="relative max-w-[95vw] max-h-[95vh] p-4" onclick="event.stopPropagation()">
+                <button onclick="closeImageModal()" class="absolute -top-2 -right-2 w-10 h-10 bg-slate-800 hover:bg-slate-700 text-white rounded-full flex items-center justify-center transition shadow-lg z-10">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+                <img id="modalImage" src="" alt="Expanded image" class="max-w-full max-h-[95vh] object-contain rounded-lg shadow-2xl" />
+            </div>
+        </div>
+
+        <script>
+            function openImageModal(imageSrc) {
+                const modal = document.getElementById('imageModal');
+                const modalImage = document.getElementById('modalImage');
+                modalImage.src = imageSrc;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeImageModal() {
+                const modal = document.getElementById('imageModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeImageModal();
+                }
+            });
+        </script>
+    </body>
+</html>
+

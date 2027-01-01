@@ -2,11 +2,12 @@
 
 Free, open-source Chrome extension — a context-aware AI sidekick for support teams. Diagnose issues and draft replies using live page content, CSS selectors, and custom skills.
 
-**Website:** [https://sideops.io](https://sideops.io)
+**Website:** [https://renatofrota.github.io/sideops/](https://renatofrota.github.io/sideops/)  
+**Privacy Policy:** [https://renatofrota.github.io/sideops/privacy.html](https://renatofrota.github.io/sideops/privacy.html)
 
 ## Installation
 
-Install the published extension from the Chrome Web Store via **[sideops.io](https://sideops.io)**.
+Install the published extension from the Chrome Web Store via the **[website](https://renatofrota.github.io/sideops/)**.
 
 ## Features
 
