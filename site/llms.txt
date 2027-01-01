@@ -18,7 +18,7 @@ SideOps is a free, open-source Chrome browser extension (MIT license) that provi
 - Export/Import: Share site configurations as JSON
 
 ## Pricing
-SideOps is completely free — no subscription, trial, or license key. The extension requires an API key from OpenAI or Google Gemini; AI usage is billed directly by those providers.
+SideOps is completely free and open source. The extension requires an API key from OpenAI or Google Gemini; AI usage is billed directly by those providers.
 
 ## Important Pages
 - Home: https://renatofrota.github.io/sideops/
