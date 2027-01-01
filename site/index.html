@@ -8,7 +8,15 @@
 <meta property="og:url" content="https://renatofrota.github.io/sideops/" />
 <meta property="og:site_name" content="SideOps" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://renatofrota.github.io/sideops/sideops.png" />
+<meta property="og:image" content="https://renatofrota.github.io/sideops/media/sideops-presentation-poster.jpg" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:video" content="https://renatofrota.github.io/sideops/media/sideops-presentation.mp4" />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1920" />
+<meta property="og:video:height" content="1080" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://renatofrota.github.io/sideops/media/sideops-presentation-poster.jpg" />
 
 <meta name="description" content="Free, open-source Chrome extension. Diagnose issues and draft replies faster with precise page context. Bring your own OpenAI or Gemini API key." />
 
@@ -121,13 +129,16 @@
                 <div class="relative group">
                     <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700" style="aspect-ratio: 16/9.66;">
-                        <iframe 
-                            src="https://www.youtube.com/embed/s11JzrVPUas" 
-                            title="SideOps Demo Video" 
-                            class="w-full h-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen>
-                        </iframe>
+                        <video
+                            class="absolute inset-0 h-full w-full object-cover"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            poster="/sideops/media/sideops-presentation-poster.jpg"
+                            aria-label="SideOps presentation video"
+                        >
+                            <source src="/sideops/media/sideops-presentation.mp4" type="video/mp4" />
+                        </video>
                     </div>
                 </div>
             </div>
@@ -169,6 +180,21 @@
         </section>
 
         <section id="how-it-works" class="relative z-10 py-24 px-4 max-w-7xl mx-auto">
+            <div class="relative group max-w-4xl mx-auto mb-24">
+                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-700" style="aspect-ratio: 16/9.66;">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/s11JzrVPUas"
+                        title="SideOps how-it-works tutorial"
+                        class="w-full h-full"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
+                </div>
+            </div>
+
             <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
                 <div class="order-2 md:order-1 relative">
                     <div class="absolute -inset-2 bg-green-500/20 rounded-xl blur-xl"></div>
